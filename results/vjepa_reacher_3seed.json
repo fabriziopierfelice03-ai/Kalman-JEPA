@@ -1,0 +1,637 @@
+{
+  "env": "reacher",
+  "seeds": [
+    42,
+    123,
+    777
+  ],
+  "per_seed": {
+    "42": {
+      "LeWorldModel": {
+        "train": {
+          "train_sec": 70.78015637397766,
+          "params": 324114,
+          "final_stats": {
+            "total": 1.9630101919174194,
+            "pred": 0.028635720482894353,
+            "roll": 0.1554654880293778,
+            "inv": 0.19704001596995763
+          }
+        },
+        "clean_probe_r2": 0.3695,
+        "eval": {
+          "clean": {
+            "mean_score": 433.57656898947533,
+            "std_score": 161.07658703845453,
+            "state_rmse": 0.4375,
+            "state_r2": 0.3731
+          },
+          "camera_blackout": {
+            "mean_score": 283.3223223135013,
+            "std_score": 131.32355593097967,
+            "state_rmse": 0.5402,
+            "state_r2": 0.2063,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.5,
+            "auroc_r": 0.5
+          },
+          "ood_snow_0.85": {
+            "mean_score": 443.0262195703358,
+            "std_score": 172.1968760322909,
+            "state_rmse": 0.4804,
+            "state_r2": 0.2429,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.5,
+            "auroc_r": 0.5
+          },
+          "ood_glitch_decoy": {
+            "mean_score": 483.9505974716739,
+            "std_score": 210.58871759094043,
+            "state_rmse": 0.4861,
+            "state_r2": 0.1981,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.5,
+            "auroc_r": 0.5
+          }
+        }
+      },
+      "Dreamer-RSSM": {
+        "train": {
+          "train_sec": 113.82154417037964,
+          "params": 1015045,
+          "final_stats": {
+            "total": 1.213760052238192,
+            "pred": 1.2018245771953038,
+            "roll": 0.5661984458991459,
+            "inv": 0.0034425019373052887
+          }
+        },
+        "clean_probe_r2": 0.234,
+        "eval": {
+          "clean": {
+            "mean_score": 262.708692854736,
+            "std_score": 113.3570483755992,
+            "state_rmse": 0.6442,
+            "state_r2": -1.751
+          },
+          "camera_blackout": {
+            "mean_score": 223.99954301442253,
+            "std_score": 69.19113795383538,
+            "state_rmse": 1.0663,
+            "state_r2": -3.6253,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 1.0,
+            "auroc_r": 0.5
+          },
+          "ood_snow_0.85": {
+            "mean_score": 206.17131017550528,
+            "std_score": 106.94060897055863,
+            "state_rmse": 0.7066,
+            "state_r2": -1.1005,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 1.0,
+            "auroc_r": 0.5
+          },
+          "ood_glitch_decoy": {
+            "mean_score": 264.0022567829587,
+            "std_score": 112.72531123012661,
+            "state_rmse": 0.6438,
+            "state_r2": -1.7671,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.5106,
+            "auroc_r": 0.5
+          }
+        }
+      },
+      "Kalman-LeWorldModel": {
+        "train": {
+          "train_sec": 263.24921798706055,
+          "params": 330074,
+          "final_stats": {
+            "total": 1.3058096485478536,
+            "pred": 0.019073142518422435,
+            "roll": 0.11210699807320322,
+            "inv": 0.22603191903659275,
+            "R": 19.685056588309152,
+            "K": 0.6784413947377886
+          }
+        },
+        "clean_probe_r2": 0.4742,
+        "eval": {
+          "clean": {
+            "mean_score": 499.8345060957811,
+            "std_score": 200.16486009580117,
+            "state_rmse": 0.3999,
+            "state_r2": 0.4326
+          },
+          "camera_blackout": {
+            "mean_score": 413.3285600927361,
+            "std_score": 129.75454965961376,
+            "state_rmse": 0.4663,
+            "state_r2": 0.3345,
+            "K_vis": 0.702,
+            "K_occ": 0.019,
+            "K_recovery": 0.709,
+            "auroc_trp": 0.9785,
+            "auroc_r": 1.0
+          },
+          "ood_snow_0.85": {
+            "mean_score": 405.27983602913383,
+            "std_score": 128.857732316024,
+            "state_rmse": 0.484,
+            "state_r2": 0.3003,
+            "K_vis": 0.699,
+            "K_occ": 0.002,
+            "K_recovery": 0.706,
+            "auroc_trp": 0.9767,
+            "auroc_r": 1.0
+          },
+          "ood_glitch_decoy": {
+            "mean_score": 411.8565066218964,
+            "std_score": 165.96111048161526,
+            "state_rmse": 0.4628,
+            "state_r2": 0.3442,
+            "K_vis": 0.67,
+            "K_occ": 0.127,
+            "K_recovery": 0.669,
+            "auroc_trp": 0.9146,
+            "auroc_r": 0.9377
+          }
+        }
+      }
+    },
+    "123": {
+      "LeWorldModel": {
+        "train": {
+          "train_sec": 70.14155745506287,
+          "params": 324114,
+          "final_stats": {
+            "total": 1.985299541609628,
+            "pred": 0.02933700252856527,
+            "roll": 0.15949775651097298,
+            "inv": 0.21093998389584678
+          }
+        },
+        "clean_probe_r2": 0.2864,
+        "eval": {
+          "clean": {
+            "mean_score": 439.1229762303655,
+            "std_score": 178.75400123211432,
+            "state_rmse": 0.4359,
+            "state_r2": 0.37
+          },
+          "camera_blackout": {
+            "mean_score": 406.34944133735104,
+            "std_score": 198.7411425556425,
+            "state_rmse": 0.5205,
+            "state_r2": 0.1039,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.5,
+            "auroc_r": 0.5
+          },
+          "ood_snow_0.85": {
+            "mean_score": 382.3744345969173,
+            "std_score": 120.306641406035,
+            "state_rmse": 0.4998,
+            "state_r2": 0.1246,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.5,
+            "auroc_r": 0.5
+          },
+          "ood_glitch_decoy": {
+            "mean_score": 373.3553025985407,
+            "std_score": 176.5009351941219,
+            "state_rmse": 0.5284,
+            "state_r2": 0.0965,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.5,
+            "auroc_r": 0.5
+          }
+        }
+      },
+      "Dreamer-RSSM": {
+        "train": {
+          "train_sec": 113.55333065986633,
+          "params": 1015045,
+          "final_stats": {
+            "total": 1.1556062287943705,
+            "pred": 1.1438811458860125,
+            "roll": 0.637415668964386,
+            "inv": 0.0021638475830799767
+          }
+        },
+        "clean_probe_r2": 0.4691,
+        "eval": {
+          "clean": {
+            "mean_score": 173.96057442309157,
+            "std_score": 132.51926459122822,
+            "state_rmse": 0.5487,
+            "state_r2": -0.7627
+          },
+          "camera_blackout": {
+            "mean_score": 210.9450889382441,
+            "std_score": 130.83859081487898,
+            "state_rmse": 1.2321,
+            "state_r2": -3.1982,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 1.0,
+            "auroc_r": 0.5
+          },
+          "ood_snow_0.85": {
+            "mean_score": 154.08734174597294,
+            "std_score": 102.68479051897356,
+            "state_rmse": 0.5896,
+            "state_r2": -0.9612,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.6954,
+            "auroc_r": 0.5
+          },
+          "ood_glitch_decoy": {
+            "mean_score": 170.70462597665335,
+            "std_score": 120.95726143151444,
+            "state_rmse": 0.5631,
+            "state_r2": -0.9129,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.4536,
+            "auroc_r": 0.5
+          }
+        }
+      },
+      "Kalman-LeWorldModel": {
+        "train": {
+          "train_sec": 263.04354524612427,
+          "params": 330074,
+          "final_stats": {
+            "total": 1.2375268362249647,
+            "pred": 0.018558648103582008,
+            "roll": 0.11208461923258645,
+            "inv": 0.23232579099280493,
+            "R": 22.810671324048723,
+            "K": 0.6930059252466474
+          }
+        },
+        "clean_probe_r2": 0.3665,
+        "eval": {
+          "clean": {
+            "mean_score": 233.36423769267807,
+            "std_score": 174.86938082700416,
+            "state_rmse": 0.5336,
+            "state_r2": 0.2191
+          },
+          "camera_blackout": {
+            "mean_score": 266.07317520607387,
+            "std_score": 181.55987646800105,
+            "state_rmse": 0.5382,
+            "state_r2": 0.2297,
+            "K_vis": 0.74,
+            "K_occ": 0.002,
+            "K_recovery": 0.738,
+            "auroc_trp": 0.9845,
+            "auroc_r": 1.0
+          },
+          "ood_snow_0.85": {
+            "mean_score": 251.28860781069784,
+            "std_score": 162.59002620740833,
+            "state_rmse": 0.5493,
+            "state_r2": 0.2012,
+            "K_vis": 0.746,
+            "K_occ": 0.001,
+            "K_recovery": 0.744,
+            "auroc_trp": 0.9857,
+            "auroc_r": 1.0
+          },
+          "ood_glitch_decoy": {
+            "mean_score": 294.3857704715288,
+            "std_score": 180.18589655986054,
+            "state_rmse": 0.5258,
+            "state_r2": 0.264,
+            "K_vis": 0.683,
+            "K_occ": 0.138,
+            "K_recovery": 0.67,
+            "auroc_trp": 0.9072,
+            "auroc_r": 0.9247
+          }
+        }
+      }
+    },
+    "777": {
+      "LeWorldModel": {
+        "train": {
+          "train_sec": 68.72893142700195,
+          "params": 324114,
+          "final_stats": {
+            "total": 2.005371138027736,
+            "pred": 0.030228187782423838,
+            "roll": 0.16505439839192798,
+            "inv": 0.2119402027130127
+          }
+        },
+        "clean_probe_r2": 0.3267,
+        "eval": {
+          "clean": {
+            "mean_score": 370.3605195808605,
+            "std_score": 175.9158767874145,
+            "state_rmse": 0.4553,
+            "state_r2": 0.3192
+          },
+          "camera_blackout": {
+            "mean_score": 297.9157315849118,
+            "std_score": 155.9865338039989,
+            "state_rmse": 0.5478,
+            "state_r2": 0.059,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.5,
+            "auroc_r": 0.5
+          },
+          "ood_snow_0.85": {
+            "mean_score": 329.06837746042805,
+            "std_score": 155.08540765162255,
+            "state_rmse": 0.5409,
+            "state_r2": 0.1391,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.5,
+            "auroc_r": 0.5
+          },
+          "ood_glitch_decoy": {
+            "mean_score": 414.28254820835645,
+            "std_score": 165.6230003240334,
+            "state_rmse": 0.5129,
+            "state_r2": 0.1619,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.5,
+            "auroc_r": 0.5
+          }
+        }
+      },
+      "Dreamer-RSSM": {
+        "train": {
+          "train_sec": 112.95676875114441,
+          "params": 1015045,
+          "final_stats": {
+            "total": 1.173844349895205,
+            "pred": 1.163613599879401,
+            "roll": 0.5277784638745444,
+            "inv": 0.0023140732840900976
+          }
+        },
+        "clean_probe_r2": 0.1878,
+        "eval": {
+          "clean": {
+            "mean_score": 187.18357020202384,
+            "std_score": 178.15748437425117,
+            "state_rmse": 0.764,
+            "state_r2": -3.8671
+          },
+          "camera_blackout": {
+            "mean_score": 178.17006611100598,
+            "std_score": 126.47176667993627,
+            "state_rmse": 0.6688,
+            "state_r2": -0.2567,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 1.0,
+            "auroc_r": 0.5
+          },
+          "ood_snow_0.85": {
+            "mean_score": 184.10169749808492,
+            "std_score": 179.58842066284302,
+            "state_rmse": 0.7658,
+            "state_r2": -3.7832,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 1.0,
+            "auroc_r": 0.5
+          },
+          "ood_glitch_decoy": {
+            "mean_score": 187.58142965446322,
+            "std_score": 178.408898425983,
+            "state_rmse": 0.7639,
+            "state_r2": -3.8673,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "auroc_trp": 0.4349,
+            "auroc_r": 0.5
+          }
+        }
+      },
+      "Kalman-LeWorldModel": {
+        "train": {
+          "train_sec": 263.32152795791626,
+          "params": 330074,
+          "final_stats": {
+            "total": 1.4364536314351217,
+            "pred": 0.021019474297229734,
+            "roll": 0.11924430359687124,
+            "inv": 0.2313969328573772,
+            "R": 19.698734795025416,
+            "K": 0.6646456139428275
+          }
+        },
+        "clean_probe_r2": 0.4746,
+        "eval": {
+          "clean": {
+            "mean_score": 381.867532248227,
+            "std_score": 178.85268520938814,
+            "state_rmse": 0.4803,
+            "state_r2": 0.3307
+          },
+          "camera_blackout": {
+            "mean_score": 290.04857223253555,
+            "std_score": 163.22359099538065,
+            "state_rmse": 0.5268,
+            "state_r2": 0.2512,
+            "K_vis": 0.69,
+            "K_occ": 0.015,
+            "K_recovery": 0.691,
+            "auroc_trp": 0.9814,
+            "auroc_r": 1.0
+          },
+          "ood_snow_0.85": {
+            "mean_score": 309.53845497148,
+            "std_score": 172.21371802663364,
+            "state_rmse": 0.5182,
+            "state_r2": 0.2509,
+            "K_vis": 0.697,
+            "K_occ": 0.002,
+            "K_recovery": 0.701,
+            "auroc_trp": 0.9806,
+            "auroc_r": 1.0
+          },
+          "ood_glitch_decoy": {
+            "mean_score": 339.8178179780038,
+            "std_score": 187.55516163851632,
+            "state_rmse": 0.5206,
+            "state_r2": 0.2273,
+            "K_vis": 0.647,
+            "K_occ": 0.126,
+            "K_recovery": 0.641,
+            "auroc_trp": 0.9008,
+            "auroc_r": 0.9363
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "LeWorldModel": {
+      "params": 324114,
+      "clean_probe_r2_mean": 0.3275,
+      "regimes": {
+        "clean": {
+          "score_mean": 414.4,
+          "score_std": 38.2,
+          "rmse_mean": 0.4429
+        },
+        "camera_blackout": {
+          "score_mean": 329.2,
+          "score_std": 67.2,
+          "rmse_mean": 0.5362,
+          "K_vis": 1.0,
+          "K_occ": 1.0,
+          "K_recovery": 1.0,
+          "auroc_trp": 0.5,
+          "auroc_r": 0.5
+        },
+        "ood_snow_0.85": {
+          "score_mean": 384.8,
+          "score_std": 57.0,
+          "rmse_mean": 0.507,
+          "K_vis": 1.0,
+          "K_occ": 1.0,
+          "K_recovery": 1.0,
+          "auroc_trp": 0.5,
+          "auroc_r": 0.5
+        },
+        "ood_glitch_decoy": {
+          "score_mean": 423.9,
+          "score_std": 55.9,
+          "rmse_mean": 0.5091,
+          "K_vis": 1.0,
+          "K_occ": 1.0,
+          "K_recovery": 1.0,
+          "auroc_trp": 0.5,
+          "auroc_r": 0.5
+        }
+      }
+    },
+    "Dreamer-RSSM": {
+      "params": 1015045,
+      "clean_probe_r2_mean": 0.297,
+      "regimes": {
+        "clean": {
+          "score_mean": 208.0,
+          "score_std": 47.9,
+          "rmse_mean": 0.6523
+        },
+        "camera_blackout": {
+          "score_mean": 204.4,
+          "score_std": 23.6,
+          "rmse_mean": 0.9891,
+          "K_vis": 1.0,
+          "K_occ": 1.0,
+          "K_recovery": 1.0,
+          "auroc_trp": 1.0,
+          "auroc_r": 0.5
+        },
+        "ood_snow_0.85": {
+          "score_mean": 181.5,
+          "score_std": 26.1,
+          "rmse_mean": 0.6873,
+          "K_vis": 1.0,
+          "K_occ": 1.0,
+          "K_recovery": 1.0,
+          "auroc_trp": 0.898,
+          "auroc_r": 0.5
+        },
+        "ood_glitch_decoy": {
+          "score_mean": 207.4,
+          "score_std": 49.7,
+          "rmse_mean": 0.6569,
+          "K_vis": 1.0,
+          "K_occ": 1.0,
+          "K_recovery": 1.0,
+          "auroc_trp": 0.466,
+          "auroc_r": 0.5
+        }
+      }
+    },
+    "Kalman-LeWorldModel": {
+      "params": 330074,
+      "clean_probe_r2_mean": 0.4384,
+      "regimes": {
+        "clean": {
+          "score_mean": 371.7,
+          "score_std": 133.5,
+          "rmse_mean": 0.4713
+        },
+        "camera_blackout": {
+          "score_mean": 323.2,
+          "score_std": 79.0,
+          "rmse_mean": 0.5104,
+          "K_vis": 0.711,
+          "K_occ": 0.012,
+          "K_recovery": 0.713,
+          "auroc_trp": 0.981,
+          "auroc_r": 1.0
+        },
+        "ood_snow_0.85": {
+          "score_mean": 322.0,
+          "score_std": 77.8,
+          "rmse_mean": 0.5172,
+          "K_vis": 0.714,
+          "K_occ": 0.002,
+          "K_recovery": 0.717,
+          "auroc_trp": 0.981,
+          "auroc_r": 1.0
+        },
+        "ood_glitch_decoy": {
+          "score_mean": 348.7,
+          "score_std": 59.2,
+          "rmse_mean": 0.5031,
+          "K_vis": 0.667,
+          "K_occ": 0.13,
+          "K_recovery": 0.66,
+          "auroc_trp": 0.908,
+          "auroc_r": 0.933
+        }
+      }
+    }
+  },
+  "sanity": {
+    "random": 81.9,
+    "oracle": 938.9
+  }
+}

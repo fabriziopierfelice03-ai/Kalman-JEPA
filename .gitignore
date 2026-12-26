@@ -1,0 +1,49 @@
+# Python & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Model weights & temporary checkpoints
+*.pt
+*.pth
+checkpoints/
+
+# Internal notes & unrelated drafts (kept locally)
+KALGPT_BLUEPRINT.md
+KALGPT_IDEAS.md
+HANDOFF_CONTEXT.md
+NEXT_STEP_REAL_VIDEO.md
+PAPER_DRAFT_READABLE.md
+
+# Local WSL/Colab helper shell scripts
+run_*_colab.sh
+run_dmcontrol_resume.sh
+run_existing_l4.sh
+run_on_colab.sh
+run_overnight_mujoco.sh
+scripts/*.sh
+dino_wm_pusht/*.sh
+dino_wm_real_video/*.sh
+
+# Compiled paper PDF (build from paper/kalman_lejepa_paper.tex)
+paper/kalman_lejepa_paper.pdf
+
+# Duplicate figure copies (canonical versions live in paper/figures/)
+results/fig*.png
+
+# Keep only README hero GIFs to keep repository lightweight
+results/*.gif
+!results/pusht_v2_partial_occlusion.gif
+!results/pusht_v2_ood_snow.gif
+!results/real_aloha_v2_textured_occlusion.gif
+!results/real_aloha_wrist_ood_snow.gif

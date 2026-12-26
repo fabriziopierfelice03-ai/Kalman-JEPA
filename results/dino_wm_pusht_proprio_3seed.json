@@ -1,0 +1,1006 @@
+{
+  "env": "gym_pusht/PushT-v0 (100% unmodified official)",
+  "dataset": "huggingface lerobot/pusht (206 real human expert demos, 25,650 frames)",
+  "backbone": "vit_small_patch14_dinov2.lvd142m (22M frozen, native 384D)",
+  "proprioception": true,
+  "policy": "Shared Frozen Native384FlowPolicyUNet (2D-Spatial + 1D-UNet Rectified Flow + EMA 0.995)",
+  "seeds": [
+    42,
+    123,
+    777
+  ],
+  "per_seed": {
+    "42": {
+      "DINO-WM (K=1)": {
+        "train": {
+          "params": 0
+        },
+        "eval": {
+          "clean": {
+            "max_cov_mean": 0.7073,
+            "max_cov_std": 0.3623,
+            "final_cov_mean": 0.6768,
+            "success_rate": 60.0,
+            "cov75_rate": 65.0,
+            "clean_latent_mse": 0.0
+          },
+          "partial_occlusion": {
+            "max_cov_mean": 0.0981,
+            "max_cov_std": 0.1387,
+            "final_cov_mean": 0.0981,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 2.6708,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "camera_blackout": {
+            "max_cov_mean": 0.2934,
+            "max_cov_std": 0.2447,
+            "final_cov_mean": 0.2532,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 3.7095,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_snow_0.85": {
+            "max_cov_mean": 0.1385,
+            "max_cov_std": 0.1544,
+            "final_cov_mean": 0.1235,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 3.0773,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_glitch_decoy": {
+            "max_cov_mean": 0.4326,
+            "max_cov_std": 0.2536,
+            "final_cov_mean": 0.3156,
+            "success_rate": 5.0,
+            "cov75_rate": 5.0,
+            "clean_latent_mse": 0.4658,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          }
+        }
+      },
+      "EMA-Smooth (K=0.5)": {
+        "train": {
+          "params": 0
+        },
+        "eval": {
+          "clean": {
+            "max_cov_mean": 0.6625,
+            "max_cov_std": 0.3973,
+            "final_cov_mean": 0.6468,
+            "success_rate": 60.0,
+            "cov75_rate": 65.0,
+            "clean_latent_mse": 0.008
+          },
+          "partial_occlusion": {
+            "max_cov_mean": 0.1073,
+            "max_cov_std": 0.1438,
+            "final_cov_mean": 0.1042,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 2.4086,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "camera_blackout": {
+            "max_cov_mean": 0.2965,
+            "max_cov_std": 0.2576,
+            "final_cov_mean": 0.2531,
+            "success_rate": 5.0,
+            "cov75_rate": 5.0,
+            "clean_latent_mse": 3.2632,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_snow_0.85": {
+            "max_cov_mean": 0.1488,
+            "max_cov_std": 0.1575,
+            "final_cov_mean": 0.1427,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 2.6829,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_glitch_decoy": {
+            "max_cov_mean": 0.4634,
+            "max_cov_std": 0.3056,
+            "final_cov_mean": 0.3916,
+            "success_rate": 10.0,
+            "cov75_rate": 20.0,
+            "clean_latent_mse": 0.3057,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          }
+        }
+      },
+      "Kalman-DINO-WM": {
+        "train": {
+          "train_sec": 371.0,
+          "params": 2456609,
+          "final_stats": {
+            "total": 0.26301072219697136,
+            "feat": 0.0,
+            "pred": 0.07546205824861923,
+            "roll": 0.09916768625378608,
+            "R": 42.874930407206215,
+            "K": 0.6191315694650015
+          }
+        },
+        "eval": {
+          "clean": {
+            "max_cov_mean": 0.6918,
+            "max_cov_std": 0.2624,
+            "final_cov_mean": 0.599,
+            "success_rate": 45.0,
+            "cov75_rate": 50.0,
+            "clean_latent_mse": 0.0358
+          },
+          "partial_occlusion": {
+            "max_cov_mean": 0.3934,
+            "max_cov_std": 0.346,
+            "final_cov_mean": 0.325,
+            "success_rate": 15.0,
+            "cov75_rate": 20.0,
+            "clean_latent_mse": 0.7546,
+            "K_vis": 0.429,
+            "K_occ": 0.003,
+            "K_recovery": 0.615,
+            "patch_auroc_r": 0.9585,
+            "patch_auroc_rsens": 1.0,
+            "patch_auroc_trp": 0.8043,
+            "frame_auroc_r": 0.9917,
+            "frame_auroc_trp": 0.7886
+          },
+          "camera_blackout": {
+            "max_cov_mean": 0.456,
+            "max_cov_std": 0.3796,
+            "final_cov_mean": 0.38,
+            "success_rate": 30.0,
+            "cov75_rate": 35.0,
+            "clean_latent_mse": 0.2159,
+            "K_vis": 0.766,
+            "K_occ": 0.002,
+            "K_recovery": 0.768,
+            "patch_auroc_r": 0.9999,
+            "patch_auroc_rsens": 1.0,
+            "patch_auroc_trp": 0.9412,
+            "frame_auroc_r": 1.0,
+            "frame_auroc_trp": 0.9686
+          },
+          "ood_snow_0.85": {
+            "max_cov_mean": 0.5874,
+            "max_cov_std": 0.3834,
+            "final_cov_mean": 0.5219,
+            "success_rate": 45.0,
+            "cov75_rate": 55.0,
+            "clean_latent_mse": 0.2419,
+            "K_vis": 0.773,
+            "K_occ": 0.002,
+            "K_recovery": 0.776,
+            "patch_auroc_r": 1.0,
+            "patch_auroc_rsens": 1.0,
+            "patch_auroc_trp": 0.9459,
+            "frame_auroc_r": 1.0,
+            "frame_auroc_trp": 0.9762
+          },
+          "ood_glitch_decoy": {
+            "max_cov_mean": 0.2936,
+            "max_cov_std": 0.347,
+            "final_cov_mean": 0.2277,
+            "success_rate": 5.0,
+            "cov75_rate": 20.0,
+            "clean_latent_mse": 0.3605,
+            "K_vis": 0.677,
+            "K_occ": 0.29,
+            "K_recovery": 0.676,
+            "patch_auroc_r": 0.7497,
+            "patch_auroc_rsens": 0.3708,
+            "patch_auroc_trp": 0.7705,
+            "frame_auroc_r": 0.8547,
+            "frame_auroc_trp": 0.6917
+          }
+        }
+      }
+    },
+    "123": {
+      "DINO-WM (K=1)": {
+        "train": {
+          "params": 0
+        },
+        "eval": {
+          "clean": {
+            "max_cov_mean": 0.7099,
+            "max_cov_std": 0.2536,
+            "final_cov_mean": 0.6664,
+            "success_rate": 40.0,
+            "cov75_rate": 60.0,
+            "clean_latent_mse": 0.0
+          },
+          "partial_occlusion": {
+            "max_cov_mean": 0.178,
+            "max_cov_std": 0.1319,
+            "final_cov_mean": 0.1545,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 2.5508,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "camera_blackout": {
+            "max_cov_mean": 0.2035,
+            "max_cov_std": 0.1885,
+            "final_cov_mean": 0.1811,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 3.7339,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_snow_0.85": {
+            "max_cov_mean": 0.2331,
+            "max_cov_std": 0.2406,
+            "final_cov_mean": 0.1165,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 3.0934,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_glitch_decoy": {
+            "max_cov_mean": 0.5167,
+            "max_cov_std": 0.2909,
+            "final_cov_mean": 0.4109,
+            "success_rate": 15.0,
+            "cov75_rate": 30.0,
+            "clean_latent_mse": 0.5274,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          }
+        }
+      },
+      "EMA-Smooth (K=0.5)": {
+        "train": {
+          "params": 0
+        },
+        "eval": {
+          "clean": {
+            "max_cov_mean": 0.6783,
+            "max_cov_std": 0.2996,
+            "final_cov_mean": 0.624,
+            "success_rate": 45.0,
+            "cov75_rate": 55.0,
+            "clean_latent_mse": 0.0079
+          },
+          "partial_occlusion": {
+            "max_cov_mean": 0.2192,
+            "max_cov_std": 0.1679,
+            "final_cov_mean": 0.1879,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 2.2837,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "camera_blackout": {
+            "max_cov_mean": 0.1689,
+            "max_cov_std": 0.1593,
+            "final_cov_mean": 0.1414,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 3.2595,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_snow_0.85": {
+            "max_cov_mean": 0.2023,
+            "max_cov_std": 0.2218,
+            "final_cov_mean": 0.0954,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 2.6725,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_glitch_decoy": {
+            "max_cov_mean": 0.3863,
+            "max_cov_std": 0.3026,
+            "final_cov_mean": 0.2815,
+            "success_rate": 5.0,
+            "cov75_rate": 15.0,
+            "clean_latent_mse": 0.3568,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          }
+        }
+      },
+      "Kalman-DINO-WM": {
+        "train": {
+          "train_sec": 375.9,
+          "params": 2456609,
+          "final_stats": {
+            "total": 0.2706832615771176,
+            "feat": 0.0,
+            "pred": 0.07580799984435241,
+            "roll": 0.10024395870665709,
+            "R": 41.8345602162679,
+            "K": 0.6169007802009583
+          }
+        },
+        "eval": {
+          "clean": {
+            "max_cov_mean": 0.5773,
+            "max_cov_std": 0.3464,
+            "final_cov_mean": 0.5518,
+            "success_rate": 35.0,
+            "cov75_rate": 45.0,
+            "clean_latent_mse": 0.0519
+          },
+          "partial_occlusion": {
+            "max_cov_mean": 0.4095,
+            "max_cov_std": 0.2845,
+            "final_cov_mean": 0.2635,
+            "success_rate": 10.0,
+            "cov75_rate": 10.0,
+            "clean_latent_mse": 0.7372,
+            "K_vis": 0.42,
+            "K_occ": 0.003,
+            "K_recovery": 0.595,
+            "patch_auroc_r": 0.9591,
+            "patch_auroc_rsens": 1.0,
+            "patch_auroc_trp": 0.7783,
+            "frame_auroc_r": 0.9856,
+            "frame_auroc_trp": 0.7739
+          },
+          "camera_blackout": {
+            "max_cov_mean": 0.6262,
+            "max_cov_std": 0.2632,
+            "final_cov_mean": 0.443,
+            "success_rate": 20.0,
+            "cov75_rate": 40.0,
+            "clean_latent_mse": 0.1958,
+            "K_vis": 0.764,
+            "K_occ": 0.002,
+            "K_recovery": 0.768,
+            "patch_auroc_r": 0.9998,
+            "patch_auroc_rsens": 1.0,
+            "patch_auroc_trp": 0.9354,
+            "frame_auroc_r": 1.0,
+            "frame_auroc_trp": 0.9686
+          },
+          "ood_snow_0.85": {
+            "max_cov_mean": 0.5782,
+            "max_cov_std": 0.3475,
+            "final_cov_mean": 0.5096,
+            "success_rate": 30.0,
+            "cov75_rate": 50.0,
+            "clean_latent_mse": 0.2087,
+            "K_vis": 0.744,
+            "K_occ": 0.002,
+            "K_recovery": 0.747,
+            "patch_auroc_r": 0.9998,
+            "patch_auroc_rsens": 1.0,
+            "patch_auroc_trp": 0.9124,
+            "frame_auroc_r": 1.0,
+            "frame_auroc_trp": 0.9642
+          },
+          "ood_glitch_decoy": {
+            "max_cov_mean": 0.1855,
+            "max_cov_std": 0.2464,
+            "final_cov_mean": 0.1181,
+            "success_rate": 0.0,
+            "cov75_rate": 5.0,
+            "clean_latent_mse": 0.4414,
+            "K_vis": 0.609,
+            "K_occ": 0.284,
+            "K_recovery": 0.606,
+            "patch_auroc_r": 0.707,
+            "patch_auroc_rsens": 0.3523,
+            "patch_auroc_trp": 0.7138,
+            "frame_auroc_r": 0.7842,
+            "frame_auroc_trp": 0.6053
+          }
+        }
+      }
+    },
+    "777": {
+      "DINO-WM (K=1)": {
+        "train": {
+          "params": 0
+        },
+        "eval": {
+          "clean": {
+            "max_cov_mean": 0.7666,
+            "max_cov_std": 0.2914,
+            "final_cov_mean": 0.7361,
+            "success_rate": 55.0,
+            "cov75_rate": 75.0,
+            "clean_latent_mse": 0.0
+          },
+          "partial_occlusion": {
+            "max_cov_mean": 0.173,
+            "max_cov_std": 0.1688,
+            "final_cov_mean": 0.1243,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 2.6041,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "camera_blackout": {
+            "max_cov_mean": 0.2308,
+            "max_cov_std": 0.2672,
+            "final_cov_mean": 0.1331,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 3.6943,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_snow_0.85": {
+            "max_cov_mean": 0.2544,
+            "max_cov_std": 0.2309,
+            "final_cov_mean": 0.2216,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 3.0898,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_glitch_decoy": {
+            "max_cov_mean": 0.4768,
+            "max_cov_std": 0.2584,
+            "final_cov_mean": 0.3784,
+            "success_rate": 0.0,
+            "cov75_rate": 20.0,
+            "clean_latent_mse": 0.4734,
+            "K_vis": 1.0,
+            "K_occ": 1.0,
+            "K_recovery": 1.0,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          }
+        }
+      },
+      "EMA-Smooth (K=0.5)": {
+        "train": {
+          "params": 0
+        },
+        "eval": {
+          "clean": {
+            "max_cov_mean": 0.5972,
+            "max_cov_std": 0.3704,
+            "final_cov_mean": 0.5725,
+            "success_rate": 45.0,
+            "cov75_rate": 50.0,
+            "clean_latent_mse": 0.0099
+          },
+          "partial_occlusion": {
+            "max_cov_mean": 0.1862,
+            "max_cov_std": 0.2019,
+            "final_cov_mean": 0.1245,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 2.3734,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "camera_blackout": {
+            "max_cov_mean": 0.227,
+            "max_cov_std": 0.2654,
+            "final_cov_mean": 0.1498,
+            "success_rate": 0.0,
+            "cov75_rate": 5.0,
+            "clean_latent_mse": 3.2467,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_snow_0.85": {
+            "max_cov_mean": 0.168,
+            "max_cov_std": 0.1979,
+            "final_cov_mean": 0.1257,
+            "success_rate": 0.0,
+            "cov75_rate": 0.0,
+            "clean_latent_mse": 2.6525,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          },
+          "ood_glitch_decoy": {
+            "max_cov_mean": 0.5096,
+            "max_cov_std": 0.2834,
+            "final_cov_mean": 0.3615,
+            "success_rate": 10.0,
+            "cov75_rate": 25.0,
+            "clean_latent_mse": 0.2935,
+            "K_vis": 0.5,
+            "K_occ": 0.5,
+            "K_recovery": 0.5,
+            "patch_auroc_r": 0.5,
+            "patch_auroc_rsens": 0.5,
+            "patch_auroc_trp": 0.5,
+            "frame_auroc_r": 0.5,
+            "frame_auroc_trp": 0.5
+          }
+        }
+      },
+      "Kalman-DINO-WM": {
+        "train": {
+          "train_sec": 380.4,
+          "params": 2456609,
+          "final_stats": {
+            "total": 0.251158628204527,
+            "feat": 0.0,
+            "pred": 0.07420198128869136,
+            "roll": 0.09745191909372806,
+            "R": 43.433917929331464,
+            "K": 0.6149973871310552
+          }
+        },
+        "eval": {
+          "clean": {
+            "max_cov_mean": 0.6114,
+            "max_cov_std": 0.3556,
+            "final_cov_mean": 0.5279,
+            "success_rate": 45.0,
+            "cov75_rate": 50.0,
+            "clean_latent_mse": 0.0588
+          },
+          "partial_occlusion": {
+            "max_cov_mean": 0.4621,
+            "max_cov_std": 0.3475,
+            "final_cov_mean": 0.3544,
+            "success_rate": 20.0,
+            "cov75_rate": 30.0,
+            "clean_latent_mse": 0.6988,
+            "K_vis": 0.401,
+            "K_occ": 0.003,
+            "K_recovery": 0.579,
+            "patch_auroc_r": 0.9575,
+            "patch_auroc_rsens": 1.0,
+            "patch_auroc_trp": 0.7951,
+            "frame_auroc_r": 0.9683,
+            "frame_auroc_trp": 0.7937
+          },
+          "camera_blackout": {
+            "max_cov_mean": 0.562,
+            "max_cov_std": 0.3692,
+            "final_cov_mean": 0.4667,
+            "success_rate": 40.0,
+            "cov75_rate": 45.0,
+            "clean_latent_mse": 0.2165,
+            "K_vis": 0.735,
+            "K_occ": 0.002,
+            "K_recovery": 0.742,
+            "patch_auroc_r": 0.9997,
+            "patch_auroc_rsens": 1.0,
+            "patch_auroc_trp": 0.9129,
+            "frame_auroc_r": 1.0,
+            "frame_auroc_trp": 0.9647
+          },
+          "ood_snow_0.85": {
+            "max_cov_mean": 0.4788,
+            "max_cov_std": 0.3553,
+            "final_cov_mean": 0.3742,
+            "success_rate": 25.0,
+            "cov75_rate": 30.0,
+            "clean_latent_mse": 0.2275,
+            "K_vis": 0.725,
+            "K_occ": 0.002,
+            "K_recovery": 0.729,
+            "patch_auroc_r": 0.9998,
+            "patch_auroc_rsens": 1.0,
+            "patch_auroc_trp": 0.9057,
+            "frame_auroc_r": 1.0,
+            "frame_auroc_trp": 0.9589
+          },
+          "ood_glitch_decoy": {
+            "max_cov_mean": 0.2397,
+            "max_cov_std": 0.2522,
+            "final_cov_mean": 0.0849,
+            "success_rate": 5.0,
+            "cov75_rate": 5.0,
+            "clean_latent_mse": 0.4496,
+            "K_vis": 0.624,
+            "K_occ": 0.29,
+            "K_recovery": 0.623,
+            "patch_auroc_r": 0.7144,
+            "patch_auroc_rsens": 0.3523,
+            "patch_auroc_trp": 0.7017,
+            "frame_auroc_r": 0.8146,
+            "frame_auroc_trp": 0.5854
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "DINO-WM (K=1)": {
+      "params": 0,
+      "regimes": {
+        "clean": {
+          "max_cov_mean": 0.7279,
+          "max_cov_std": 0.0335,
+          "final_cov_mean": 0.6931,
+          "success_rate_mean": 51.7,
+          "success_rate_std": 10.4,
+          "cov75_rate_mean": 66.7,
+          "clean_latent_mse_mean": 0.0
+        },
+        "partial_occlusion": {
+          "max_cov_mean": 0.1497,
+          "max_cov_std": 0.0448,
+          "final_cov_mean": 0.1256,
+          "success_rate_mean": 0.0,
+          "success_rate_std": 0.0,
+          "cov75_rate_mean": 0.0,
+          "clean_latent_mse_mean": 2.6086,
+          "K_vis": 1.0,
+          "K_occ": 1.0,
+          "K_recovery": 1.0,
+          "patch_auroc_r": 0.5,
+          "patch_auroc_rsens": 0.5,
+          "patch_auroc_trp": 0.5,
+          "frame_auroc_r": 0.5,
+          "frame_auroc_trp": 0.5
+        },
+        "camera_blackout": {
+          "max_cov_mean": 0.2426,
+          "max_cov_std": 0.0461,
+          "final_cov_mean": 0.1891,
+          "success_rate_mean": 0.0,
+          "success_rate_std": 0.0,
+          "cov75_rate_mean": 0.0,
+          "clean_latent_mse_mean": 3.7126,
+          "K_vis": 1.0,
+          "K_occ": 1.0,
+          "K_recovery": 1.0,
+          "patch_auroc_r": 0.5,
+          "patch_auroc_rsens": 0.5,
+          "patch_auroc_trp": 0.5,
+          "frame_auroc_r": 0.5,
+          "frame_auroc_trp": 0.5
+        },
+        "ood_snow_0.85": {
+          "max_cov_mean": 0.2087,
+          "max_cov_std": 0.0617,
+          "final_cov_mean": 0.1539,
+          "success_rate_mean": 0.0,
+          "success_rate_std": 0.0,
+          "cov75_rate_mean": 0.0,
+          "clean_latent_mse_mean": 3.0868,
+          "K_vis": 1.0,
+          "K_occ": 1.0,
+          "K_recovery": 1.0,
+          "patch_auroc_r": 0.5,
+          "patch_auroc_rsens": 0.5,
+          "patch_auroc_trp": 0.5,
+          "frame_auroc_r": 0.5,
+          "frame_auroc_trp": 0.5
+        },
+        "ood_glitch_decoy": {
+          "max_cov_mean": 0.4754,
+          "max_cov_std": 0.0421,
+          "final_cov_mean": 0.3683,
+          "success_rate_mean": 6.7,
+          "success_rate_std": 7.6,
+          "cov75_rate_mean": 18.3,
+          "clean_latent_mse_mean": 0.4889,
+          "K_vis": 1.0,
+          "K_occ": 1.0,
+          "K_recovery": 1.0,
+          "patch_auroc_r": 0.5,
+          "patch_auroc_rsens": 0.5,
+          "patch_auroc_trp": 0.5,
+          "frame_auroc_r": 0.5,
+          "frame_auroc_trp": 0.5
+        }
+      }
+    },
+    "EMA-Smooth (K=0.5)": {
+      "params": 0,
+      "regimes": {
+        "clean": {
+          "max_cov_mean": 0.646,
+          "max_cov_std": 0.043,
+          "final_cov_mean": 0.6144,
+          "success_rate_mean": 50.0,
+          "success_rate_std": 8.7,
+          "cov75_rate_mean": 56.7,
+          "clean_latent_mse_mean": 0.0086
+        },
+        "partial_occlusion": {
+          "max_cov_mean": 0.1709,
+          "max_cov_std": 0.0575,
+          "final_cov_mean": 0.1389,
+          "success_rate_mean": 0.0,
+          "success_rate_std": 0.0,
+          "cov75_rate_mean": 0.0,
+          "clean_latent_mse_mean": 2.3552,
+          "K_vis": 0.5,
+          "K_occ": 0.5,
+          "K_recovery": 0.5,
+          "patch_auroc_r": 0.5,
+          "patch_auroc_rsens": 0.5,
+          "patch_auroc_trp": 0.5,
+          "frame_auroc_r": 0.5,
+          "frame_auroc_trp": 0.5
+        },
+        "camera_blackout": {
+          "max_cov_mean": 0.2308,
+          "max_cov_std": 0.0639,
+          "final_cov_mean": 0.1814,
+          "success_rate_mean": 1.7,
+          "success_rate_std": 2.9,
+          "cov75_rate_mean": 3.3,
+          "clean_latent_mse_mean": 3.2565,
+          "K_vis": 0.5,
+          "K_occ": 0.5,
+          "K_recovery": 0.5,
+          "patch_auroc_r": 0.5,
+          "patch_auroc_rsens": 0.5,
+          "patch_auroc_trp": 0.5,
+          "frame_auroc_r": 0.5,
+          "frame_auroc_trp": 0.5
+        },
+        "ood_snow_0.85": {
+          "max_cov_mean": 0.173,
+          "max_cov_std": 0.0271,
+          "final_cov_mean": 0.1213,
+          "success_rate_mean": 0.0,
+          "success_rate_std": 0.0,
+          "cov75_rate_mean": 0.0,
+          "clean_latent_mse_mean": 2.6693,
+          "K_vis": 0.5,
+          "K_occ": 0.5,
+          "K_recovery": 0.5,
+          "patch_auroc_r": 0.5,
+          "patch_auroc_rsens": 0.5,
+          "patch_auroc_trp": 0.5,
+          "frame_auroc_r": 0.5,
+          "frame_auroc_trp": 0.5
+        },
+        "ood_glitch_decoy": {
+          "max_cov_mean": 0.4531,
+          "max_cov_std": 0.0623,
+          "final_cov_mean": 0.3449,
+          "success_rate_mean": 8.3,
+          "success_rate_std": 2.9,
+          "cov75_rate_mean": 20.0,
+          "clean_latent_mse_mean": 0.3187,
+          "K_vis": 0.5,
+          "K_occ": 0.5,
+          "K_recovery": 0.5,
+          "patch_auroc_r": 0.5,
+          "patch_auroc_rsens": 0.5,
+          "patch_auroc_trp": 0.5,
+          "frame_auroc_r": 0.5,
+          "frame_auroc_trp": 0.5
+        }
+      }
+    },
+    "Kalman-DINO-WM": {
+      "params": 2456609,
+      "regimes": {
+        "clean": {
+          "max_cov_mean": 0.6268,
+          "max_cov_std": 0.0588,
+          "final_cov_mean": 0.5596,
+          "success_rate_mean": 41.7,
+          "success_rate_std": 5.8,
+          "cov75_rate_mean": 48.3,
+          "clean_latent_mse_mean": 0.0488
+        },
+        "partial_occlusion": {
+          "max_cov_mean": 0.4217,
+          "max_cov_std": 0.0359,
+          "final_cov_mean": 0.3143,
+          "success_rate_mean": 15.0,
+          "success_rate_std": 5.0,
+          "cov75_rate_mean": 20.0,
+          "clean_latent_mse_mean": 0.7302,
+          "K_vis": 0.4167,
+          "K_occ": 0.003,
+          "K_recovery": 0.5963,
+          "patch_auroc_r": 0.9584,
+          "patch_auroc_rsens": 1.0,
+          "patch_auroc_trp": 0.7926,
+          "frame_auroc_r": 0.9819,
+          "frame_auroc_trp": 0.7854
+        },
+        "camera_blackout": {
+          "max_cov_mean": 0.5481,
+          "max_cov_std": 0.086,
+          "final_cov_mean": 0.4299,
+          "success_rate_mean": 30.0,
+          "success_rate_std": 10.0,
+          "cov75_rate_mean": 40.0,
+          "clean_latent_mse_mean": 0.2094,
+          "K_vis": 0.755,
+          "K_occ": 0.002,
+          "K_recovery": 0.7593,
+          "patch_auroc_r": 0.9998,
+          "patch_auroc_rsens": 1.0,
+          "patch_auroc_trp": 0.9298,
+          "frame_auroc_r": 1.0,
+          "frame_auroc_trp": 0.9673
+        },
+        "ood_snow_0.85": {
+          "max_cov_mean": 0.5481,
+          "max_cov_std": 0.0602,
+          "final_cov_mean": 0.4686,
+          "success_rate_mean": 33.3,
+          "success_rate_std": 10.4,
+          "cov75_rate_mean": 45.0,
+          "clean_latent_mse_mean": 0.226,
+          "K_vis": 0.7473,
+          "K_occ": 0.002,
+          "K_recovery": 0.7507,
+          "patch_auroc_r": 0.9999,
+          "patch_auroc_rsens": 1.0,
+          "patch_auroc_trp": 0.9213,
+          "frame_auroc_r": 1.0,
+          "frame_auroc_trp": 0.9664
+        },
+        "ood_glitch_decoy": {
+          "max_cov_mean": 0.2396,
+          "max_cov_std": 0.0541,
+          "final_cov_mean": 0.1436,
+          "success_rate_mean": 3.3,
+          "success_rate_std": 2.9,
+          "cov75_rate_mean": 10.0,
+          "clean_latent_mse_mean": 0.4172,
+          "K_vis": 0.6367,
+          "K_occ": 0.288,
+          "K_recovery": 0.635,
+          "patch_auroc_r": 0.7237,
+          "patch_auroc_rsens": 0.3585,
+          "patch_auroc_trp": 0.7287,
+          "frame_auroc_r": 0.8178,
+          "frame_auroc_trp": 0.6275
+        }
+      }
+    }
+  }
+}
