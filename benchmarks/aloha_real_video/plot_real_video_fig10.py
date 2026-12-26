@@ -12,7 +12,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RES_DIR = os.path.join(ROOT_DIR, "results")
 PAPER_FIG_DIR = os.path.join(ROOT_DIR, "paper", "figures")
 os.makedirs(PAPER_FIG_DIR, exist_ok=True)

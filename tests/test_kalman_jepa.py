@@ -8,9 +8,18 @@ Verifies:
   5. All 4 models run forward + backward with finite non-NaN gradients.
 """
 
+import os
+import sys
 import torch
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIAG_DIR = os.path.join(ROOT_DIR, "benchmarks", "diagnostic_2d")
+for _p in (ROOT_DIR, DIAG_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 from env import generate_physics_dataset
-from sigreg import SIGRegLoss
+from kalman_jepa.sigreg import SIGRegLoss
 from models import (
     LeJEPA,
     LeJEPAHuber,

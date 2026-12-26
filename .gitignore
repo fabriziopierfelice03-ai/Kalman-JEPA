@@ -32,8 +32,7 @@ run_existing_l4.sh
 run_on_colab.sh
 run_overnight_mujoco.sh
 scripts/*.sh
-dino_wm_pusht/*.sh
-dino_wm_real_video/*.sh
+benchmarks/**/*.sh
 
 # Compiled paper PDF (build from paper/kalman_lejepa_paper.tex)
 paper/kalman_lejepa_paper.pdf

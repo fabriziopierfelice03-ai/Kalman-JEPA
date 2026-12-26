@@ -28,6 +28,7 @@ run_vjepa_mujoco_benchmark.py — Clean V-JEPA / LeJEPA Multi-Seed Real MuJoCo C
 import argparse
 import json
 import os
+import sys
 import time
 from typing import Dict, Any, List, Optional, Tuple
 import numpy as np
@@ -35,7 +36,10 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from sigreg import SIGRegLoss
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+from kalman_jepa.sigreg import SIGRegLoss
 from dmcontrol_models import RGB64Encoder, RGB64Decoder, encode_video, temporal_var_loss, temporal_infonce_loss
 from run_dmcontrol_arena import (
     DMControlCartpoleEnv,

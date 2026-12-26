@@ -27,7 +27,8 @@ import torch.nn.functional as F
 from env import generate_physics_dataset
 from models import LeJEPA, GRULeJEPA, KalmanLeJEPA, EKFLeJEPA
 
-OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT_DIR = os.path.join(ROOT_DIR, "results")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 

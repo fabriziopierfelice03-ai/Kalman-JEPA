@@ -165,7 +165,7 @@ La distanza quadratica da $\varphi_{\mathcal{N}(0,1)}(\tau) = e^{-\tau^2/2} + 0i
 $$\left|\hat{\varphi}_m(\tau) - e^{-\tau^2/2}\right|^2 = \left(\hat{\varphi}_{m,\text{re}}(\tau) - e^{-\tau^2/2}\right)^2 + \left(\hat{\varphi}_{m,\text{im}}(\tau)\right)^2.$$
 Integrando su $\tau \in [-t_{\max}, t_{\max}]$ con peso gaussiano $w(\tau) = e^{-\tau^2/2}$ (test di Epps–Pulley) e mediando sulle $M$ direzioni otteniamo la loss esatta:
 $$\mathcal{L}_{\text{SIGReg}}(\mathbf{Z}) = \frac{1}{M}\sum_{m=1}^{M} \int_{-t_{\max}}^{t_{\max}} \left|\hat{\varphi}_m(\tau) - e^{-\tau^2/2}\right|^2 e^{-\tau^2/2}\,d\tau.$$
-In [sigreg.py](sigreg.py#L22-L67), l'integrale viene approssimato con la **regola dei trapezi** su $K = 17$ nodi equispaziati in $[-4, 4]$ (`n_slices=128`, `n_knots=17`, `t_max=4.0`), ed è **strettamente $\ge 0$**, uguale a $0$ se e solo se $\mathbf{Z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_{d_z})$.
+In [sigreg.py](../kalman_jepa/sigreg.py), l'integrale viene approssimato con la **regola dei trapezi** su $K = 17$ nodi equispaziati in $[-4, 4]$ (`n_slices=128`, `n_knots=17`, `t_max=4.0`), ed è **strettamente $\ge 0$**, uguale a $0$ se e solo se $\mathbf{Z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_{d_z})$.
 
 ## 1.3 Il Ponte Teorico: Perché `SIGReg` Sblocca Kalman in $O(d_z)$
 
@@ -199,7 +199,7 @@ La matrice di osservazione è $\mathbf{H} = \begin{bmatrix} 1 & 0 \end{bmatrix}$
 ## 2.2 Fase 1 — Predict (Media e Covarianza)
 
 ### Parametri cinematici vincolati (per stabilità garantita!)
-In [patch_kalman_dino_wm.py](dino_wm_pusht/patch_kalman_dino_wm.py#L718-L724) (`Native384KalmanDINOWM`) i parametri per canale sono vincolati così:
+In [patch_kalman_dino_wm.py](../benchmarks/pusht/patch_kalman_dino_wm.py#L718-L724) (`Native384KalmanDINOWM`) i parametri per canale sono vincolati così:
 $$a_p = 0.82 + 0.175\,\sigma(\theta_{a_p}) \in (0.82, 0.995), \qquad a_v = 0.50 + 0.45\,\sigma(\theta_{a_v}) \in (0.50, 0.95),$$
 $$\Delta t = 0.45\,\tanh(\theta_{\Delta t}) \in (-0.45, 0.45),$$
 $$q_p = \operatorname{clamp}(\operatorname{softplus}(\theta_{q_p}),\, 0.11,\, 0.80), \qquad q_v = \operatorname{clamp}(\operatorname{softplus}(\theta_{q_v}),\, 0.04,\, 0.80).$$
@@ -226,7 +226,7 @@ Usando $\mathbf{P}^- = \mathbf{F}\mathbf{P}^+\mathbf{F}^\top + \mathbf{Q}$ con $
    $$p_{01}^- = a_p a_v\, p_{01} + \Delta t\, a_v\, p_{11},$$
    $$p_{11}^- = a_v^2\, p_{11} + q_v.$$
 
-Confronta queste 3 equazioni con le righe 749–751 di [patch_kalman_dino_wm.py](dino_wm_pusht/patch_kalman_dino_wm.py#L749-L751): sono identiche fino all'ultimo simbolo!
+Confronta queste 3 equazioni con le righe 749–751 di [patch_kalman_dino_wm.py](../benchmarks/pusht/patch_kalman_dino_wm.py#L749-L751): sono identiche fino all'ultimo simbolo!
 
 **Osservazione fisica bellissima:** guarda $p_{01}^-$! Anche se partiamo con $p_{01} = 0$, già dopo **un solo passo di Predict** nasce una covarianza incrociata $p_{01}^- = \Delta t\, a_v\, p_{11} \ne 0$. Perché? Perché se la velocità era incerta ($p_{11} > 0$), integrarla nella posizione ($p^- = a_p p + \Delta t v$) lega automaticamente l'errore di posizione all'errore di velocità!
 
@@ -282,7 +282,7 @@ Moltiplichiamo per $\mathbf{A}^\top = \begin{pmatrix} 1 - K_0 & -K_1 \\ 0 & 1 \e
 3. **Elemento $(1, 1)$:**
    $$p_{11}^+ = -K_1 (p_{01}^- - K_1 p_{00}^-) + (p_{11}^- - K_1 p_{01}^-) + K_1^2 R^{\text{eff}} = p_{11}^- - 2 K_1 p_{01}^- + K_1^2 (p_{00}^- + R^{\text{eff}}).$$
 
-Confronta con le righe 784–787 di [patch_kalman_dino_wm.py](dino_wm_pusht/patch_kalman_dino_wm.py#L784-L787):
+Confronta con le righe 784–787 di [patch_kalman_dino_wm.py](../benchmarks/pusht/patch_kalman_dino_wm.py#L784-L787):
 ```python
 omk = 1.0 - K0
 p00_f = omk * omk * p00 + K0 * K0 * r_eff + 1e-5

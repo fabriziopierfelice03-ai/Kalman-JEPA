@@ -12,7 +12,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES_PATH = os.path.join(BASE_DIR, "results", "benchmark_results.json")
 OUT_DIR = os.path.join(BASE_DIR, "results")
 

@@ -143,17 +143,46 @@ state, filtered_tokens, diag = kf.step_online(state, tokens, sensor_stats, prev_
 
 ---
 
-## Repository Map & Reproduction
+## Repository Structure & Reproduction
 
-- **Reusable Drop-In Package:** `kalman_jepa/` (`filter.py`, `gating.py`, `backbones.py`, `predictors.py`, `sigreg.py`)
-- **Paper & Study Materials:** [`paper/kalman_lejepa_paper.tex`](paper/kalman_lejepa_paper.tex), [`paper/references.bib`](paper/references.bib), [`paper/figures/`](paper/figures/), [`MATH_HANDBOOK.md`](MATH_HANDBOOK.md)
-- **Benchmarks:**
-  - PushT Drop-In 384D + 6-way ablation: `python dino_wm_pusht/run_pusht_proprio_benchmark.py --use-v2-bom --run-ablations`
-  - Real ALOHA (static `cam_high`, moving `cam_left_wrist`, multi-backbone `dinov2_vits14` / `dinov2_vitb14` / `siglip_vitb16`): `python dino_wm_real_video/run_real_video_benchmark.py --camera cam_high --backbone dinov2_vits14 --regimes full8 --run-ablations --bench-latency`
-  - MuJoCo Continuous Control: `python run_vjepa_mujoco_benchmark.py`
+```text
+Kalman-JEPA/
+├── kalman_jepa/                # Reusable drop-in PyTorch package (`pip install -e .`)
+│   ├── filter.py               # O(d) Joseph-form 2x2 latent Kalman wrapper & baselines
+│   ├── gating.py               # Unified Bayesian Outlier-Mixture (BOM) gate (3 camera modes)
+│   ├── backbones.py            # Frozen ViT extractors (DINOv2-S/14, DINOv2-B/14, SigLIP-B/16)
+│   ├── predictors.py           # Action-conditioned Spatial ViT residual dynamics predictor
+│   └── sigreg.py               # Sketched Isotropic Gaussian Regularization (SIGReg)
+├── benchmarks/
+│   ├── pusht/                  # Official gym_pusht/PushT-v0 drop-in manipulation & 6-way ablation
+│   ├── aloha_real_video/       # Real Stanford ALOHA 14-DoF overhead & moving wrist camera suite
+│   ├── mujoco/                 # MuJoCo continuous control (V-JEPA / LeWM / Dreamer / Kalman)
+│   └── diagnostic_2d/          # Controlled 2-Ball collisions, Moving MNIST-64 & Action-64 ablations
+├── scripts/                    # Figure generation, result tables, GIF rendering & LaTeX audit
+├── tests/                      # Unit tests (SPD Joseph stability, BOM gate, SIGReg, backbones)
+├── paper/                      # LaTeX manuscript, BibTeX references & 12 figures (300 DPI)
+├── docs/                       # Mathematical handbook (`MATH_HANDBOOK.md` / `.pdf`)
+└── results/                    # Verified 3-seed JSON benchmark logs & visual demos
+```
+
+### Quick Reproduction
+- **PushT Drop-In 384D + 6-way ablation:**
+  ```bash
+  python benchmarks/pusht/run_pusht_proprio_benchmark.py --use-v2-bom --run-ablations
+  ```
+- **Real ALOHA (static `cam_high`, moving `cam_left_wrist`, multi-backbone `dinov2_vits14` / `dinov2_vitb14` / `siglip_vitb16`):**
+  ```bash
+  python benchmarks/aloha_real_video/run_real_video_benchmark.py --camera cam_high --backbone dinov2_vits14 --regimes full8 --run-ablations --bench-latency
+  ```
+- **MuJoCo Continuous Control:**
+  ```bash
+  python benchmarks/mujoco/run_vjepa_mujoco_benchmark.py
+  ```
 - **Unit Tests & Paper Audit:**
-  - `pytest -v test_kalman_jepa.py tests/test_kalman_v2_package.py`
-  - `python scripts/validate_paper.py`
+  ```bash
+  pytest -v
+  python scripts/validate_paper.py
+  ```
 
 ---
 

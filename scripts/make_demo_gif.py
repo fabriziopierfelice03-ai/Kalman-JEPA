@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle
 from PIL import Image
 
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRACE_PATH = os.environ.get("KALMAN_JEPA_TRACES", os.path.join(ROOT_DIR, "results", "demo_traces.json"))
 OUT_GIF = os.path.join(ROOT_DIR, "results", "kalman_jepa_demo.gif")
 

@@ -11,13 +11,18 @@ All 4 models share the EXACT same lightweight CNN encoder backbone, observation 
 latent state dimension d_s, multi-step rollout horizon, and SIGReg anti-collapse objective.
 """
 
-from typing import Dict, Tuple
 import math
+import os
+import sys
+from typing import Dict, Tuple
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from sigreg import SIGRegLoss
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+from kalman_jepa.sigreg import SIGRegLoss
 
 
 class SharedCNNEncoder(nn.Module):

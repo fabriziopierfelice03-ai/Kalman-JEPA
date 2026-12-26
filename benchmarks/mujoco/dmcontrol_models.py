@@ -14,12 +14,17 @@ All 3 models share the EXACT same 64x64x3 CNN encoder backbone, bounded [0,1] re
 vectorized multi-step latent rollout objective, and identical GPU-vectorized CEM/MPC planner!
 """
 
+import os
+import sys
 from typing import Dict, Optional, Tuple
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from sigreg import SIGRegLoss
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+from kalman_jepa.sigreg import SIGRegLoss
 
 
 def temporal_var_loss(z: torch.Tensor, min_std: float = 0.45) -> torch.Tensor:

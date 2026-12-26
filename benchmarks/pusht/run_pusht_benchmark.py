@@ -42,7 +42,7 @@ from patch_kalman_dino_wm import (
     plan_cem_dino_wm,
 )
 
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT_DIR = os.path.join(ROOT_DIR, "results")
 os.makedirs(OUT_DIR, exist_ok=True)
 
